@@ -1,0 +1,12 @@
+[package]
+name = "keepass-tui"
+version = "0.1.0"
+edition = "2024"
+description = "A keyboard-driven terminal interface for KeePass databases"
+license = "MIT"
+
+[dependencies]
+crossterm = "0.29"
+keepass = "0.18.9"
+rpassword = "7.4"
+zeroize = "1"
