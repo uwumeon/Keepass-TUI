@@ -1,16 +1,35 @@
 # Keepass-TUI
 
-A terminal-based interface for opening and editing existing KeePass databases.
+A keyboard-driven terminal interface for opening and editing existing KeePass databases.
 
-> **Status:** early development. Do not use this project as the only copy of an important password database.
+> **Status:** early development. The first milestone is deliberately read-only. Do not use this project as the only copy of an important password database.
 
-## Goals
+## Current milestone
 
-- Open existing KeePass `.kdbx` databases.
-- Navigate groups and entries in a keyboard-driven TUI.
-- View and edit entry fields.
-- Save changes back to a KeePass-compatible database format.
-- Keep cryptographic operations inside a maintained KeePass library; this project will not implement its own encryption.
+- Opens a `.kdbx` file supplied as a command-line argument.
+- Prompts for the master password without echoing it to the terminal.
+- Uses the Rust `keepass` crate for database parsing and decryption.
+- Shows the root group, its direct child groups, and its direct entries.
+- Supports keyboard navigation with arrow keys or `j` / `k`.
+- Does not display passwords and does not write to the database.
+
+## Build
+
+Install Rust and Cargo, then run:
+
+```sh
+cargo check
+cargo run -- /path/to/test-database.kdbx
+```
+
+Use a disposable test database while the application is under development.
+
+## Planned work
+
+1. Browse nested groups and entries.
+2. Open an entry and reveal protected fields only on explicit request.
+3. Add and edit entries and groups.
+4. Implement safe saving with a backup and compatibility tests against KeePassXC.
 
 ## Security
 
@@ -23,17 +42,4 @@ This repository is public and contains source code only.
 
 The repository's `.gitignore` excludes common database and key-file extensions. This is a safeguard, not a substitute for checking every staged file before committing.
 
-Use a disposable test database while the application is under development. Keep a separate backup before testing any write operation.
-
-## Planned stack
-
-- Rust
-- Ratatui for the terminal interface
-- Crossterm for terminal input
-- A KeePass-compatible Rust library for KDBX parsing and writing
-
-The exact KDBX read/write compatibility will be documented after testing against KeePassXC-generated test databases.
-
-## Development
-
-The build instructions and dependencies will be added with the first working application skeleton.
+Keep a separate backup before testing any future write operation.
