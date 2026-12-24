@@ -1,0 +1,24 @@
+# Rust build artifacts
+/target/
+
+# KeePass databases and backups — NEVER commit these
+*.kdbx
+*.kdb
+*.kdbx.*
+*.kdb
+*.key
+*.keyx
+*.keyfile
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.secret
+secrets/
+
+# Editor / OS files
+.DS_Store
+*.swp
+*.swo
+*~
